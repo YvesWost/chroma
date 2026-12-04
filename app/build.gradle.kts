@@ -65,6 +65,16 @@ android {
     }
 }
 
+// Ship the APK as Chroma-<version>-<buildType>.apk rather than the default app-<buildType>.apk.
+extensions.getByType(com.android.build.api.variant.ApplicationAndroidComponentsExtension::class.java)
+    .onVariants { variant ->
+        variant.outputs.forEach { output: com.android.build.api.variant.VariantOutput ->
+            (output as com.android.build.api.variant.impl.VariantOutputImpl).outputFileName.set(
+                "Chroma-${output.versionName.getOrElse("")}-${variant.name}.apk",
+            )
+        }
+    }
+
 dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.activity:activity-compose:1.9.2")
